@@ -94,6 +94,3 @@ def get_player(name):
         if player['name'] == name:
             return (f"{player['name']}, Score: {player['score']:.2f}, Value: {player['value']:.2f}, Club: {player['team']}")
     return 'Player not found'
-
-
-print(all_players[0])
