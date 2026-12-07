@@ -46,11 +46,12 @@ for i in players:
     score = float(i['form']) * starts_frac
 
     all_players.append({
+        'name': f"{i['first_name']} {i['second_name']}",
+        'id': i['id'],
         'price': price,
         'value': value,
         'starts_frac': starts_frac,
         'score': score,
-        'name': f"{i['first_name']} {i['second_name']}",
         'points': i['total_points'],
         'goals_scored': i['goals_scored'],
         'minutes': i['minutes'],
@@ -59,7 +60,7 @@ for i in players:
         'starts': i["starts"],
         'team_id': i['team'],
         'team': clubs[i['team']],
-        'assists': i['assists']
+        'assists': i['assists'],
         }) 
 
 squad = {
@@ -93,3 +94,6 @@ def get_player(name):
         if player['name'] == name:
             return (f"{player['name']}, Score: {player['score']:.2f}, Value: {player['value']:.2f}, Club: {player['team']}")
     return 'Player not found'
+
+
+print(all_players[0])

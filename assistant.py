@@ -29,7 +29,7 @@ def ask_q(question):
     messages=[{"role": "user", "content": prompt}])
 
     for block in response.content:
-        if block.type == "text":
+        if block.type == "text": 
             return block.text
     return f"No answer came back (stop reason: {response.stop_reason})"
 
