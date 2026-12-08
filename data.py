@@ -94,3 +94,12 @@ def get_player(name):
         if player['name'] == name:
             return (f"{player['name']}, Score: {player['score']:.2f}, Value: {player['value']:.2f}, Club: {player['team']}")
     return 'Player not found'
+
+#Groups teams by player count
+SELECT teams.name, COUNT(*) FROM players JOIN teams ON players.team_id = teams.id GROUP BY teams.name;
+
+#Groups positions by average player price
+SELECT position, AVG(price) FROM players GROUP BY position;
+
+#Groups players by position
+SELECT position, COUNT(*) FROM players GROUP BY position;
