@@ -13,6 +13,23 @@ def players_by_team(team):
     for value, name in rows:
         print(name, value)
 
-players_by_team('Arsenal')
+def players_per_team(team):
+    row = db.execute('SELECT teams.name, COUNT(*) FROM players JOIN teams ON players.team_id = teams.id WHERE teams.name = ?', (team,)).fetchone()
+    name, count = row
+    print(name, count)
+
+players_per_team('Liverpool')
+
+###
+#Groups teams by player count
+#SELECT teams.name, COUNT(*) FROM players JOIN teams ON players.team_id = teams.id GROUP BY teams.name;
+
+#Groups positions by average player price
+#SELECT position, AVG(price) FROM players GROUP BY position;
+
+#Groups players by position
+#SELECT position, COUNT(*) FROM players GROUP BY position;
+###
+
     
 db.close()
